@@ -149,6 +149,10 @@ h1,h2,h3,p{margin:0}
 .footer-brand{display:flex;flex-direction:column;gap:12px}
 .footer-brand img{height:28px;width:auto}
 .footer-brand .tagline{font-family:var(--font-script);font-weight:700;font-size:26px;color:var(--rust)}
+.footer-social{display:flex;gap:12px;margin-top:4px}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--cream);transition:background .15s}
+.footer-social a:hover{background:var(--rust);color:var(--cream)}
+.footer-social svg{width:22px;height:22px;display:block}
 .footer-info{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.7;color:var(--muted);text-align:right}
 .footer-info a{color:var(--muted)}
 
