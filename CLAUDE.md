@@ -20,7 +20,7 @@ lint/테스트 도구는 없습니다. 검증은 서버를 띄우고 curl로 각
 ## 구조
 
 - `server.js` — 동작 순서가 중요한 미들웨어 체인:
-  1. `toolvite.com`(루트) 호스트 → `https://www.toolvite.com`으로 301 (Cloudflare Tunnel 뒤라 `x-forwarded-host`를 먼저 봄, `trust proxy` 켜짐)
+  1. `toolvite.com`(루트) 호스트 또는 http 접속 → `https://www.toolvite.com`으로 301. Cloudflare Tunnel 뒤라 호스트는 `x-forwarded-host`, http 여부는 `CF-Visitor`(없으면 `X-Forwarded-Proto`)로 판단. 두 헤더가 없는 localhost 직접 접속은 이동시키지 않음
   2. 보안 헤더
   3. `/<page>.html` → 확장자 없는 주소로 301 (페이지 목록이 정규식에 하드코딩됨)
   4. `express.static`에 `extensions: ['html']` → `/brand`가 `public/brand.html`로 매핑. HTML은 `no-cache`, 정적 자산은 7일 캐시

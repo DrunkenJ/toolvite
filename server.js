@@ -11,10 +11,20 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', true);
 
-// toolvite.com(루트 도메인)으로 들어오면 www로 301 이동
+// 방문자가 http로 접속했는지: Cloudflare가 붙이는 CF-Visitor({"scheme":"http"})를 우선 보고,
+// 없으면 X-Forwarded-Proto. 둘 다 없으면(NAS 내부에서 localhost로 직접 접속) 판단하지 않음.
+function visitorScheme(req) {
+  const cfVisitor = req.headers['cf-visitor'];
+  if (cfVisitor) {
+    try { return JSON.parse(cfVisitor).scheme; } catch (e) { /* 무시 */ }
+  }
+  return (req.headers['x-forwarded-proto'] || '').split(',')[0].trim() || null;
+}
+
+// toolvite.com(루트 도메인) 또는 http 접속이면 https://www로 301 이동
 app.use((req, res, next) => {
   const host = (req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0];
-  if (host === 'toolvite.com') {
+  if (host === 'toolvite.com' || visitorScheme(req) === 'http') {
     return res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`);
   }
   next();
